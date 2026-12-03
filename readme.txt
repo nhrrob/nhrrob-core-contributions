@@ -13,6 +13,7 @@ Show your WordPress contributions on your own site: core props, Gutenberg, relea
 == Description ==
 - 🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-core-contributions): Found a bug or have a feature request? Let us know!
 - 💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q): Got questions or just want to chat? Come hang out with us on Slack!
+- 📝 [How I built NHR Core Contributions](https://nazmulrobin.com/blog/how-i-built-nhr-core-contributions/) and [Contributing to WordPress core with AI](https://nazmulrobin.com/blog/contributing-to-wordpress-core-with-ai/): the story behind the plugin, on my blog.
 
 You contribute to WordPress. NHR Core Contributions puts that record on your own website: enter a WordPress.org username and add the blocks you want. Everything is fetched for you and kept up to date.
 
