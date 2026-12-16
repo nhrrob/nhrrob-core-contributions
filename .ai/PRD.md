@@ -119,6 +119,7 @@ All three PR workflows green on GitHub · `~/Sites/nhrrob-staging/bin/prerelease
 - 2026-10-10: history is gathered by WP-Cron and stored in one option; no custom tables.
 - 2026-10-10: "Requires at least" is 6.6, the first version that registers the `react-jsx-runtime` script the built bundles depend on. Nothing below 7.1 was tested.
 - 1.4.1: core data comes from the `WordPress/wordpress-develop` GitHub mirror, not Core Trac search.
+- Contributors start from issues labelled `help wanted`, which Robin adds after checking an issue; every other new issue is labelled `needs-triage` by `.github/workflows/triage.yml` (Robin, 2026-12-16).
 
 ## 8. Sources
 

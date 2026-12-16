@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+## Issues
+
+- **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
+
 ## Commands
 
 ```bash

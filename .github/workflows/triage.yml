@@ -1,0 +1,21 @@
+name: Triage
+
+# Every new issue without `help wanted` gets `needs-triage`. Robin adds
+# `help wanted` after checking an issue (CLAUDE.md, "How we like changes").
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    if: ${{ !contains(github.event.issue.labels.*.name, 'help wanted') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add needs-triage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label needs-triage
