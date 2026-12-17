@@ -1,5 +1,6 @@
 # System files
 .ai/
+.claude/
 CLAUDE.md
 .sass-cache
 .DS_Store

@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "nhrrob": {
+      "source": {
+        "source": "github",
+        "repo": "nhrrob/.github"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "nhrrob-wp@nhrrob": true
+  }
+}

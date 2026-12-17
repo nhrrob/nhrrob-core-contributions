@@ -62,7 +62,7 @@ In the same change as any fix or feature, update what describes it: `readme.txt`
 
 ## Skills
 
-- `.ai/skills/release_plugin.md`: version bump, PR, tag, publish procedure. Versions live in the plugin header, `Nhrcc_Core_Contributions::VERSION`, `readme.txt` (Stable tag), `package.json` and every `block.json`.
+- Releases follow the shared `plugin-release` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`), turned on in `.claude/settings.json`. Versions live in the plugin header, `Nhrcc_Core_Contributions::VERSION`, `readme.txt` (Stable tag), `package.json` and every `block.json`.
 
 ## WP.org art
 
