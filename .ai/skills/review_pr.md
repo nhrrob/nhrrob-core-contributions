@@ -32,4 +32,4 @@ Open with a real thank-you that names something the contributor did well.
 
 ## Step 5: After the merge
 
-Merging into `dev` doesn't close the issue; the release does (`.ai/skills/release_plugin.md`). The issue should show `merged-to-dev` and no longer `help wanted` or `needs-triage`. When this repo has `.github/workflows/merged-to-dev.yml`, check it did that; until then, change the labels by hand.
+Merging into `dev` doesn't close the issue; the release does (the shared `plugin-release` skill). The issue should show `merged-to-dev` and no longer `help wanted` or `needs-triage`. When this repo has `.github/workflows/merged-to-dev.yml`, check it did that; until then, change the labels by hand.
