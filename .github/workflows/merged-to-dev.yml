@@ -1,0 +1,30 @@
+name: Merged to dev
+# When a pull request is merged into dev, each issue it closes ("Closes #12")
+# gets `merged-to-dev` and loses `help wanted` and `needs-triage`. The issue
+# stays open until the release (CLAUDE.md, "How we like changes").
+# It runs on the push the merge makes, because pull_request_target only runs
+# from the default branch. Nothing is checked out: the merged pull request's
+# description is only read for issue numbers.
+on:
+  push:
+    branches: [dev]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label the issues it closes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.merged_at != null and .base.ref == "dev") | .body // ""')
+          for n in $(printf '%s' "$body" | grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?):? +#[0-9]+' | grep -oE '[0-9]+$' | sort -u); do
+            # Only open issues: a number can also be a pull request or a closed issue.
+            open=$(gh api "repos/$GITHUB_REPOSITORY/issues/$n" --jq 'select(.pull_request == null and .state == "open") | .number' || true)
+            if [ "$open" = "$n" ]; then
+              gh issue edit "$n" --repo "$GITHUB_REPOSITORY" --add-label merged-to-dev --remove-label "help wanted" --remove-label needs-triage || echo "::warning::Could not label #$n"
+            fi
+          done
